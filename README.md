@@ -128,9 +128,13 @@ README.md
 
 [View all project images](images/)
 
-## Project Output Video
+ ### Hardware Demonstration
 
-Demonstration video is not currently linked in this repository.
+https://github.com/user-attachments/assets/040fa887-68af-4d56-b4af-cd562cebe3b0
+
+### Web Dashboard Demonstration
+
+https://github.com/user-attachments/assets/7ae9675f-bd49-45c1-8e6f-5bff9a78f64f
 
 ## Development and Setup
 
