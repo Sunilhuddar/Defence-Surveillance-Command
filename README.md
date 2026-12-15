@@ -1,8 +1,10 @@
 # Defence Surveillance System
 
+## Project Overview
+
 An ESP32-based offline monitoring prototype with real-time ultrasonic proximity detection, wireless communication, voice alerts and a rule-based knowledge assistant.
 
-## Features
+## Key Features
 
 - Three-node embedded architecture using ESP-NOW.
 - Real-time proximity monitoring with a 30 cm detection threshold.
@@ -14,6 +16,14 @@ An ESP32-based offline monitoring prototype with real-time ultrasonic proximity 
 
 ## System Architecture
 
+```mermaid
+flowchart LR
+  S[ESP32 Sensor Node] -->|ESP-NOW| M[ESP32-S3 Main Controller]
+  K[ESP32 Knowledge Engine] <-->|ESP-NOW| M
+  M --> T[ILI9486 TFT Display]
+  M <-->|Local Wi-Fi HTTP| B[Web Dashboard]
+```
+
 | Controller | Function |
 | --- | --- |
 | ESP32 DevKit V1 | Ultrasonic sensing and local alerts |
@@ -22,11 +32,27 @@ An ESP32-based offline monitoring prototype with real-time ultrasonic proximity 
 
 The sensor and knowledge nodes communicate with the main controller through ESP-NOW. A phone or computer connects directly to the ESP32-S3 access point.
 
-## Hardware
+## Hardware Components
 
-ESP32-S3 N16R8, two ESP32 DevKit V1 boards, HC-SR04 ultrasonic sensor, ILI9486 TFT LCD, LEDs, active buzzer, continuous-rotation servo and regulated power supplies.
+| Component | Purpose |
+|---|---|
+| ESP32-S3 N16R8 | Main controller and dashboard |
+| ESP32 DevKit V1 x2 | Sensor node and knowledge engine |
+| HC-SR04 | Ultrasonic proximity sensing |
+| ILI9486 TFT LCD | Local system status |
+| LEDs and active buzzer | Local alerts |
+| Continuous-rotation servo | Sensor-node motion output |
+| Regulated power supplies | Board and peripheral power |
 
-## Firmware
+## Working Principle
+
+1. The ultrasonic sensor node measures distance and reports proximity status through ESP-NOW.
+2. The main controller updates the TFT display and local web dashboard.
+3. Local LEDs and buzzer signal proximity alerts; the supplied sensor firmware also controls a servo.
+4. The browser sends technical questions through the main controller to the offline knowledge engine and displays the returned answer.
+5. Browser speech synthesis provides optional spoken alerts and answers.
+
+## Firmware and Documentation
 
 | File | Purpose |
 | --- | --- |
@@ -35,7 +61,78 @@ ESP32-S3 N16R8, two ESP32 DevKit V1 boards, HC-SR04 ultrasonic sensor, ILI9486 T
 | [ESP32_Sensor_Node.ino](firmware/ESP32_Sensor_Node/ESP32_Sensor_Node.ino) | Sensor processing and alerts |
 | [ESP32_Knowledge_Engine.ino](firmware/ESP32_Knowledge_Engine/ESP32_Knowledge_Engine.ino) | Offline knowledge assistant |
 
-## Setup
+[Pin connections and electrical precautions](docs/Defence_Surveillance_Pin_Connections.txt)
+
+## Repository Structure
+
+```text
+firmware/
+  ESP32_S3_Main_Dashboard/
+    ESP32_S3_Main_Dashboard.ino
+    LocalTFT.h
+  ESP32_Sensor_Node/ESP32_Sensor_Node.ino
+  ESP32_Knowledge_Engine/ESP32_Knowledge_Engine.ino
+docs/
+  Defence_Surveillance_Pin_Connections.txt
+images/
+  hardware/hardware-prototype.jpeg
+  web-dashboard/image1.png through image9.png
+README.md
+```
+
+## Project Images
+
+### Hardware Prototype
+
+<p align="center">
+  <img src="images/hardware/hardware-prototype.jpeg" alt="ESP32 surveillance hardware prototype" width="45%">
+</p>
+
+### Web Dashboard
+
+### System Architecture and Workflow
+
+![System Architecture and Workflow](images/web-dashboard/image1.png)
+
+### Live Monitoring Dashboard
+
+![Live Monitoring Dashboard](images/web-dashboard/image2.png)
+
+### Dashboard and Diagnostics
+
+![Dashboard and Diagnostics](images/web-dashboard/image3.png)
+
+### Clear Status
+
+![Clear Status](images/web-dashboard/image4.png)
+
+### Proximity Alert Status
+
+![Proximity Alert Status](images/web-dashboard/image5.png)
+
+### Offline Knowledge Centre
+
+![Offline Knowledge Centre](images/web-dashboard/image6.png)
+
+### Technical Assistant Interface
+
+![Technical Assistant Interface](images/web-dashboard/image7.png)
+
+### Query Processing Workflow
+
+![Query Processing Workflow](images/web-dashboard/image8.png)
+
+### Knowledge Assistant Response
+
+![Knowledge Assistant Response](images/web-dashboard/image9.png)
+
+[View all project images](images/)
+
+## Project Output Video
+
+Demonstration video is not currently linked in this repository.
+
+## Development and Setup
 
 1. Install Arduino IDE, Espressif ESP32 board package 3.x and ESP32Servo.
 2. Follow the [pin connections](docs/Defence_Surveillance_Pin_Connections.txt), verifying voltage compatibility.
@@ -44,11 +141,8 @@ ESP32-S3 N16R8, two ESP32 DevKit V1 boards, HC-SR04 ultrasonic sensor, ILI9486 T
 5. Connect to the DEFENCE_AI Wi-Fi access point and open http://192.168.4.1 in a browser.
 6. Enable browser voice audio if required.
 
-## Technologies
+**Technologies:** Embedded C/C++, ESP32, ESP-NOW, Wi-Fi, HTTP, FreeRTOS, GPIO, ultrasonic sensing, parallel TFT interfacing, HTML, CSS and JavaScript.
 
-Embedded C/C++, ESP32, ESP-NOW, Wi-Fi, HTTP, FreeRTOS, GPIO, ultrasonic sensing, parallel TFT interfacing, HTML, CSS and JavaScript.
-
-## Limitations
+## Project Scope
 
 Educational prototype only. Ultrasonic sensing measures proximity, not object identity, bearing or hostile intent. The radar-style dashboard is a visualization, not actual radar. The knowledge assistant uses predefined rules rather than a generative AI model. ESP-NOW peers are not encrypted in the supplied firmware. Browser speech depends on available device voices. Use suitable level shifting for 5 V sensor outputs and verify TFT supply compatibility.
-
