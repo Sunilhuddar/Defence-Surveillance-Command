@@ -1,0 +1,62 @@
+DEFENCE SURVEILLANCE COMMAND — COMPLETE PIN CONNECTIONS
+Based on latest project code and known wiring. Read power cautions before connecting.
+
+A. ESP32-S3 N16R8 — MAIN CONTROLLER TO 3.5-INCH ILI9486 MCUFRIEND TFT
+TFT shield LCD_D0 (Arduino shield D8)  -> ESP32-S3 GPIO4
+TFT shield LCD_D1 (Arduino shield D9)  -> ESP32-S3 GPIO5
+TFT shield LCD_D2 (Arduino shield D2)  -> ESP32-S3 GPIO6
+TFT shield LCD_D3 (Arduino shield D3)  -> ESP32-S3 GPIO7
+TFT shield LCD_D4 (Arduino shield D4)  -> ESP32-S3 GPIO8
+TFT shield LCD_D5 (Arduino shield D5)  -> ESP32-S3 GPIO9
+TFT shield LCD_D6 (Arduino shield D6)  -> ESP32-S3 GPIO10
+TFT shield LCD_D7 (Arduino shield D7)  -> ESP32-S3 GPIO11
+TFT shield LCD_RD (Arduino shield A0)  -> ESP32-S3 GPIO12
+TFT shield LCD_WR (Arduino shield A1)  -> ESP32-S3 GPIO13
+TFT shield LCD_RS (Arduino shield A2)  -> ESP32-S3 GPIO2
+TFT shield LCD_CS (Arduino shield A3)  -> ESP32-S3 GPIO1
+TFT shield LCD_RST (Arduino shield A4) -> ESP32-S3 GPIO16
+TFT shield GND                         -> ESP32-S3 GND
+TFT shield 5V / 3V3 -> DO NOT ASSIGN UNTIL SHIELD PCB REGULATOR/LEVEL-SHIFT CIRCUIT IS VERIFIED.
+ESP32-S3 power -> USB data/power cable or suitable regulated board supply.
+TFT SD-card SPI slot -> not connected/unused.
+TFT resistive touchscreen -> disabled in latest large-text code; shared shield electrodes, no extra touch wiring specified.
+NOTE: Old test mapping RS=GPIO14, CS=GPIO15 is NOT the latest firmware mapping.
+
+B. LEFT ESP32 DEVKIT V1 — ULTRASONIC SENSOR NODE
+HC-SR04 VCC  -> regulated 5V (as required by sensor module)
+HC-SR04 GND  -> ESP32 GND / common GND
+HC-SR04 TRIG -> ESP32 GPIO5
+HC-SR04 ECHO -> ESP32 GPIO18 VIA 5V-to-3.3V level shifter/divider (if ECHO is 5V)
+Active buzzer signal (+ or IN, depending module) -> ESP32 GPIO19; drive via suitable transistor if current exceeds GPIO capability
+Active buzzer ground -> common GND
+Red LED anode -> ESP32 GPIO21 THROUGH current-limiting resistor; cathode -> GND
+Green LED anode -> ESP32 GPIO22 THROUGH current-limiting resistor; cathode -> GND
+Continuous servo signal -> ESP32 GPIO23
+Continuous servo V+ -> EXTERNAL regulated 5V supply (adequate current)
+Continuous servo GND -> external supply GND AND ESP32 GND (common ground)
+ESP32 DevKit V1 power -> USB or suitable regulated board input
+Servo pulses in code: 1500 us stop/neutral; 2000 us rotation (may need calibration).
+Threshold: 30 cm. Valid ultrasonic range in firmware: 2–400 cm.
+
+C. RIGHT ESP32 DEVKIT V1 — OFFLINE AI KNOWLEDGE NODE
+No external sensors, LEDs, TFT, or servo are specified in the current AI-engine sketch.
+Power -> USB or suitable regulated board input.
+Wireless link -> built-in ESP32 Wi-Fi radio using ESP-NOW (no TX/RX signal wires to S3).
+
+D. WIRELESS / SOFTWARE CONNECTIONS
+Sensor DevKit V1 <ESP-NOW channel 1> ESP32-S3 N16R8
+Knowledge DevKit V1 <ESP-NOW channel 1> ESP32-S3 N16R8
+ESP32-S3 <Wi-Fi AP DEFENCE_AI> laptop / phone browser
+ESP32-S3 STA MAC in sensor/AI firmware: E0:72:A1:D4:6D:18
+Knowledge-engine MAC in S3 firmware: 28:05:A5:33:05:50
+Sensor node MAC: must be read from sensor node Serial Monitor; not documented as a verified fixed value.
+Browser URL: http://192.168.4.1
+Browser voice assistant: laptop/phone speaker; no physical speaker connection to ESP32-S3.
+
+E. ELECTRICAL PRECAUTIONS
+1. All wired modules on each node must share the appropriate common ground.
+2. ESP32 GPIO logic is 3.3V, NOT 5V tolerant.
+3. Do not power servo from ESP32 3.3V output.
+4. Verify TFT shield regulator markings and its 5V/3.3V supply path before wiring power.
+5. The ILI9486 TFT uses 13 GPIOs; ESP-NOW is wireless and does not consume external GPIO pins.
+6. Ensure TFT jumper wiring is short, secure and suitable for an 8-bit parallel interface.
