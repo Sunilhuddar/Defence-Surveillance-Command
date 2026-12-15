@@ -128,8 +128,9 @@ README.md
 
 [View all project images](images/)
 
- ### Hardware Demonstration
+## Project Output Video
 
+### Hardware Demonstration
 https://github.com/user-attachments/assets/040fa887-68af-4d56-b4af-cd562cebe3b0
 
 ### Web Dashboard Demonstration
