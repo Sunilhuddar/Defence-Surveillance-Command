@@ -130,12 +130,13 @@ README.md
 
 ## Project Output Video
 
-### Hardware Demonstration
-https://github.com/user-attachments/assets/040fa887-68af-4d56-b4af-cd562cebe3b0
+https://github.com/user-attachments/assets/c7f6bcb3-a4f4-49c5-a395-448ca900b09f
 
 ### Web Dashboard Demonstration
 
-https://github.com/user-attachments/assets/7ae9675f-bd49-45c1-8e6f-5bff9a78f64f
+https://github.com/user-attachments/assets/50e917a8-e587-4cb0-8261-69a83dcf1669
+
+
 
 ## Development and Setup
 
