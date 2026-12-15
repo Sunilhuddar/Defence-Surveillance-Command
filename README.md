@@ -85,7 +85,7 @@ README.md
 ### Hardware Prototype
 
 <p align="center">
-  <img src="images/hardware/hardware-prototype.jpeg" alt="ESP32 surveillance hardware prototype" width="45%">
+  <img src="images/hardware/hardware-prototype.jpeg" alt="ESP32 surveillance hardware prototype" width="90%">
 </p>
 
 ### Web Dashboard
