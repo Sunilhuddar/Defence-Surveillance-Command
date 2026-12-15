@@ -1,4 +1,4 @@
-# Defence Surveillance Command
+# Defence Surveillance System
 
 An ESP32-based offline monitoring prototype with real-time ultrasonic proximity detection, wireless communication, voice alerts and a rule-based knowledge assistant.
 
